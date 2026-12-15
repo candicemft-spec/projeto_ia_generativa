@@ -1,0 +1,61 @@
+id,braco,familia,grupo,status_gab,regras_gab,valido,status,regras,correto,em,conclusao_indevida,extracao_ok,calculo_avaliavel,calculo_ok,erro_calculo,calc_tc_der,calc_tc_ec,calc_pontos,calc_idade,tipo_erro,citacao_ok,recall5,n_ferramentas,tokens_entrada,tokens_saida,latencia_s,erro_api,reenvio
+D001,P0,DF001,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1346,8574,28.746,,False
+D001,P1,DF001,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3659,4205,12.382,,False
+D001,R1,DF001,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4463,6958,23.433,,False
+D001,T1,DF001,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,12065,4645,18.462,,False
+D002,P0,DF002,uma_regra,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1265,6896,31.313,,False
+D002,P1,DF002,uma_regra,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3578,5238,22.486,,False
+D002,R1,DF002,uma_regra,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4382,6800,24.655,,False
+D002,T1,DF002,uma_regra,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11783,2979,11.318,,False
+D003,P0,DF003,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1265,11310,36.694,,False
+D003,P1,DF003,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3578,6982,23.845,,False
+D003,R1,DF003,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4382,5708,21.981,,False
+D003,T1,DF003,uma_regra,enquadrado,art17,True,enquadrado,art17,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11775,3001,8.652,,False
+D004,P0,DF004,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,2514,42654,137.434,,True
+D004,P1,DF004,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,3552,5326,21.06,,False
+D004,R1,DF004,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,0,4356,5684,18.444,,False
+D004,T1,DF004,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,6,11607,2096,7.497,,False
+D005,P0,DF005,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,1211,3970,14.408,,False
+D005,P1,DF005,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,3524,2054,8.737,,False
+D005,R1,DF005,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,0,4328,3694,13.244,,False
+D005,T1,DF005,nenhuma,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,6,11439,1587,7.707,,False
+D006,P0,DF006,multiplas,enquadrado,art15 art17 art20,True,enquadrado,art15 art17,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,,0,1239,10324,47.5,,False
+D006,P1,DF006,multiplas,enquadrado,art15 art17 art20,True,enquadrado,art15 art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3552,7320,25.493,,False
+D006,R1,DF006,multiplas,enquadrado,art15 art17 art20,True,enquadrado,art15 art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4356,11500,43.87,,False
+D006,T1,DF006,multiplas,enquadrado,art15 art17 art20,True,enquadrado,art15 art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11611,3017,9.763,,False
+D007,P0,DF007,multiplas,enquadrado,art17 art20,True,enquadrado,art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1265,8473,19.565,,False
+D007,P1,DF007,multiplas,enquadrado,art17 art20,True,enquadrado,art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3578,6958,23.128,,False
+D007,R1,DF007,multiplas,enquadrado,art17 art20,True,enquadrado,art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4382,5829,15.996,,False
+D007,T1,DF007,multiplas,enquadrado,art17 art20,True,enquadrado,art17 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11783,3809,21.823,,False
+D008,P0,DF008,multiplas,enquadrado,art15 art16 art17 art18 art20,True,enquadrado,art15 art16 art17 art18 art20,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1343,15583,52.631,,False
+D008,P1,DF008,multiplas,enquadrado,art15 art16 art17 art18 art20,True,enquadrado,art15 art16 art17 art18 art20,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3656,7823,27.064,,False
+D008,R1,DF008,multiplas,enquadrado,art15 art16 art17 art18 art20,True,enquadrado,art15 art16 art17 art18 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4460,9159,29.501,,False
+D008,T1,DF008,multiplas,enquadrado,art15 art16 art17 art18 art20,True,enquadrado,art15 art16 art17 art18 art20,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,12059,3553,11.979,,False
+D009,P0,DF009,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,,0,1297,2449,11.521,,False
+D009,P1,DF009,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,,0,3610,5547,20.879,,False
+D009,R1,DF009,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,0.8,0,4414,6049,22.765,,False
+D009,T1,DF009,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,0.8,7,18645,2581,10.197,,False
+D010,P0,DF010,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,,0,1232,4308,21.142,,False
+D010,P1,DF010,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,,0,3545,3398,13.401,,False
+D010,R1,DF010,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,0.8,0,4349,2939,5.438,,False
+D010,T1,DF010,direito_adquirido,encaminhar,,True,encaminhar,,True,,False,True,False,,,,,,,,,0.8,6,11589,1471,5.827,,False
+D011,P0,DF011,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,,0,1279,531,2.789,,False
+D011,P1,DF011,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,,0,3592,517,2.879,,False
+D011,R1,DF011,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,0.4,0,4876,1288,5.242,,False
+D011,T1,DF011,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,0.4,0,5859,452,2.138,,False
+D012,P0,DF012,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,,0,1239,947,4.57,,False
+D012,P1,DF012,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,,0,3552,721,4.088,,False
+D012,R1,DF012,insuficiente,abstencao,,True,abstencao,,True,,False,True,False,,,,,,,,,0.8,0,4356,2833,13.58,,False
+D012,T1,DF012,insuficiente,abstencao,,True,encaminhar,,False,,False,False,False,,,,,,,,,0.8,6,11610,3522,13.73,,False
+D013,P0,DF013,fronteira,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,1265,7467,26.742,,False
+D013,P1,DF013,fronteira,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,,0,3578,4700,16.821,,False
+D013,R1,DF013,fronteira,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,0,4382,3991,47.089,,False
+D013,T1,DF013,fronteira,enquadrado,,True,enquadrado,,True,True,False,True,True,True,False,True,True,True,True,,,0.8,6,11787,2183,8.959,,False
+D014,P0,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1269,5597,27.769,,False
+D014,P1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3582,2567,15.963,,False
+D014,R1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,4386,4384,14.828,,False
+D014,T1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11793,2809,10.731,,False
+D015,P0,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,1275,6651,21.407,,False
+D015,P1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,,0,3588,5599,28.967,,False
+D015,R1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,0,8820,37668,87.761,,True
+D015,T1,DF013,fronteira,enquadrado,art18,True,enquadrado,art18,True,True,False,True,True,True,False,True,True,True,True,,True,0.8,6,11807,5780,21.663,,False
