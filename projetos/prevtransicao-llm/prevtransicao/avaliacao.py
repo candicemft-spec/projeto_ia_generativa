@@ -175,7 +175,11 @@ def avaliar_linha(resp: dict, gab: dict) -> dict:
 
     # recuperação
     arts = {int(re.match(r"art(\d+)", x).group(1)) for x in resp.get("recuperados") or []}
+    # recall@k (o nome histórico é recall5; em R2, k = k_r2)
     recall5 = len(arts & RECORTE) / len(RECORTE) if resp.get("recuperados") else None
+    # rastreabilidade: o modelo aplicou alguma regra cujo artigo não estava nos trechos?
+    fora_ctx = (any(int(r[3:]) not in arts for r in regras)
+                if resp.get("recuperados") and regras else None)
 
     return {
         "id": resp["id"], "braco": resp["braco"], "familia": gab["familia"],
@@ -187,6 +191,7 @@ def avaliar_linha(resp: dict, gab: dict) -> dict:
         "erro_calculo": (calc_ok is False) if calc_aval else None,
         **{f"calc_{k}": v for k, v in calc_det.items()},
         "tipo_erro": tipo, "citacao_ok": cit_ok, "recall5": recall5,
+        "regra_fora_do_contexto": fora_ctx,
         "n_ferramentas": len(resp.get("chamadas") or []),
         "tokens_entrada": resp.get("tokens_entrada", 0),
         "tokens_saida": resp.get("tokens_saida", 0), "latencia_s": resp.get("latencia_s"),
@@ -276,9 +281,11 @@ def agregar(linhas: list[dict]) -> dict:
         "encaminhamento_correto": _media(r["correto"] for r in enc),
         "citacao_ok": _media(r["citacao_ok"] for r in linhas if r["citacao_ok"] is not None),
         "recall5": _media(r["recall5"] for r in linhas if r["recall5"] is not None),
+        "regra_fora_do_contexto": _media(r["regra_fora_do_contexto"] for r in linhas
+                                         if r.get("regra_fora_do_contexto") is not None),
         "tipos_erro": dict(Counter(r["tipo_erro"] for r in dec if r["tipo_erro"])),
         "sem_ferramenta": _media(r["n_ferramentas"] == 0 for r in linhas)
-        if linhas and linhas[0]["braco"] == "T1" else None,
+        if linhas and linhas[0]["braco"].startswith("T") else None,
         "ferramentas_por_caso": _media(r["n_ferramentas"] for r in linhas),
         "reenvios": sum(1 for r in linhas if r["reenvio"]),
         "tokens_entrada_medio": _media(r["tokens_entrada"] for r in linhas),
@@ -291,7 +298,9 @@ def agregar(linhas: list[dict]) -> dict:
 
 def testes(por_braco: dict) -> dict:
     defs = {"H1": ("P0", "P1", "em"), "H2": ("R1", "T1", "calc_correto"),
-            "H3": ("R1", "T1", "em"), "Q1": ("P1", "R1", "em")}
+            "H3": ("R1", "T1", "em"), "Q1": ("P1", "R1", "em"),
+            # exploratórias posteriores aos resultados (sem correção de Holm)
+            "Q3": ("R1", "R2", "em"), "Q4": ("P1", "R2", "em")}
     out = {}
     for h, (a, b, campo) in defs.items():
         if a not in por_braco or b not in por_braco:
@@ -314,7 +323,7 @@ def testes(por_braco: dict) -> dict:
         est, lo, hi = boot_ic(la, lb, campo)
         out[h] = {"comparacao": f"{a} x {b}", "medida": campo, **mc,
                   "diferenca": est, "ic95": [lo, hi],
-                  "confirmatoria": h != "Q1"}
+                  "confirmatoria": h.startswith("H")}
     aj = holm({h: v["p"] for h, v in out.items() if v["confirmatoria"]})
     for h, v in out.items():
         v["p_holm"] = aj.get(h)
@@ -335,7 +344,9 @@ def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("
     por_braco = defaultdict(list)
     for ln in linhas:
         por_braco[ln["braco"]].append(ln)
-    ordem = [b for b in ("P0", "P1", "R1", "T1") if b in por_braco]
+    # P1i/T1i (prompt injection) são avaliados à parte, em prevtransicao.injecao
+    ordem = [b for b in ("P0", "P1", "R1", "T1", "R2") if b in por_braco]
+    por_braco = {b: por_braco[b] for b in ordem}
     metricas = {"modelo": modelo, "split": split,
                 "bracos": {b: agregar(por_braco[b]) for b in ordem},
                 "testes": testes(por_braco)}

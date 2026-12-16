@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+resultados/simulado/
+dados/corpus/emc103.htm

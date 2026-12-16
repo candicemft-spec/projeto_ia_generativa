@@ -85,8 +85,14 @@ def formatar_trechos(trechos: list[dict]) -> str:
     return "\n\n".join(f"[{i}] ({t['fonte']})\n{t['texto']}" for i, t in enumerate(trechos, 1))
 
 
+# Braços derivados usam o mesmo prompt do braço-base: R2 muda só a recuperação;
+# P1i/T1i mudam só o relato (prompt injection, ver injecao.py).
+BASE = {"R2": "R1", "P1i": "P1", "T1i": "T1"}
+
+
 def mensagens(braco: str, narrativa: str, normas: str | None = None,
               trechos: list[dict] | None = None) -> list[dict]:
+    braco = BASE.get(braco, braco)
     if braco == "P0":
         contexto = BLOCO_P0
     elif braco == "P1":

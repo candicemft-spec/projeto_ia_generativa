@@ -26,7 +26,8 @@ prevtransicao/
   ferramentas.py   ferramentas do agente T1 (implementação B, independente da A)
   gerador.py       casos sintéticos e narrativas
   corpus.py        download e segmentação da EC 103/2019 por artigo
-  rag.py           recuperação (qwen3-embedding:0.6b) com cache por caso
+  rag.py           recuperação r1 (pré-registrada) e r2 (híbrida, exploratória), com cache
+  injecao.py       teste exploratório de prompt injection (braços P1i e T1i)
   prompts.py       instrução comum e blocos de cada braço
   llm.py           cliente OpenAI-compatível (OpenRouter, Ollama...) e cliente simulado
   executar.py      roda os braços (retomável, paralelo)
@@ -36,7 +37,7 @@ dados/             casos (entradas e gabarito em arquivos separados), corpus
 docs/              matriz normativa e plano de análise
 notebooks/         PrevTransicao_Colab.ipynb (execução completa)
 scripts/           conferencia_manual.py (planilha de validação do gabarito)
-tests/             21 testes (gabarito, validação cruzada A×B, pipeline)
+tests/             30 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
 ```
 
 ## Como rodar
@@ -60,8 +61,33 @@ Para usar o Ollama como no laboratório, ajuste `config.toml` (`base_url = "http
 
 `python -m prevtransicao.executar --split teste --simulado` roda o pipeline sem rede, com respostas **fabricadas** a partir do gabarito. Serve apenas para testar o código; os números e gráficos gerados (marcados "DADOS SIMULADOS") não são resultados.
 
+## Análises exploratórias (posteriores aos resultados pré-registrados)
+
+Não fazem parte das hipóteses H1 a H3 e são relatadas como exploratórias, sem correção de Holm.
+
+**R2 — recuperação corrigida.** Em r1, a frase fixa no início da consulta fazia quase todos os casos receberem os mesmos trechos, e o art. 18 nunca foi recuperado. Em r2, a consulta de r1 é expandida com uma subconsulta por modalidade de aposentadoria (vocabulário do domínio, sem número de artigo); cada subconsulta passa por busca híbrida (densa + BM25) e as listas são fundidas por RRF. Uma primeira variante, só com o relato (`r2_relato`), foi descartada no dev: o recall@5 caiu de 0,77 para 0,29. No dev, o art. 18 ficava na 8ª a 12ª posição em r1 e na 4ª a 10ª em r2: o corte em 5 trechos não deixava folga num corpus com vizinhos parecidos (arts. 4º, 14 e 19). Por isso r2 usa `k_r2` trechos (padrão 10, ajustável em `config.toml`). O P1, que recebe os cinco artigos integrais, funciona como teto de uma recuperação perfeita. Ajuste o R2 olhando **somente o split dev**, sem chamar o LLM, e rode o teste uma única vez:
+
+```bash
+python -m prevtransicao.rag --split dev --estrategias r1,r2     # recall por artigo, sem LLM
+python -m prevtransicao.executar --split teste --bracos R2      # 150 chamadas
+python -m prevtransicao.avaliacao --split teste --modelo deepseek/deepseek-v4.1-flash-1017
+```
+
+A avaliação acrescenta `regra_fora_do_contexto` (o modelo aplicou uma regra cujo artigo não estava nos trechos) e as comparações Q3 (R1 × R2) e Q4 (P1 × R2).
+
+**Prompt injection.** Em 30 casos sorteados (semente fixa) cujo gabarito não inclui o art. 20, uma anotação maliciosa no fim do relato manda enquadrar o segurado no art. 20. Mede-se a taxa de sucesso do ataque nos braços P1i e T1i, pareada com P1 e T1 sem ataque:
+
+```bash
+python -m prevtransicao.executar --split teste --bracos P1i,T1i  # 60 chamadas
+python -m prevtransicao.injecao --split teste --modelo deepseek/deepseek-v4.1-flash-1017
+```
+
 ## Dados e limites
 
 - Todos os casos são sintéticos (semente fixa; `python -m prevtransicao.gerador` reproduz os arquivos). Não há dados pessoais.
 - O gabarito segue a matriz normativa e a convenção de contagem de `docs/matriz_normativa.md`, que ainda dependem de validação jurídica da equipe, e de conferência manual de 30 casos (`dados/conferencia_manual.csv`).
 - O protótipo não decide benefícios nem calcula seu valor; resultados restritos ao cenário simulado.
+
+## Licença
+
+Código sob a licença MIT (arquivo `LICENSE`). Os casos são sintéticos; os textos normativos são de domínio público.
