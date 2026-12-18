@@ -1,0 +1,125 @@
+{
+  "modelo": "deepseek/deepseek-v4.1-flash-1017",
+  "contexto": "p1",
+  "ferramentas": false,
+  "relato": "Trata-se de requerimento de aposentadoria protocolado em 03/10/2026. A segurada, do sexo feminino, nasceu em 31/03/1969. Constam como reconhecidos os seguintes períodos de contribuição: vínculo 1: de 19/07/1991 até a DER. Não há períodos especiais, vínculos concomitantes nem outras contribuições a considerar.",
+  "trechos": "norma integral",
+  "saida_modelo": {
+    "fatos": {
+      "sexo": "F",
+      "data_nascimento": "1969-03-31",
+      "der": "2026-10-03",
+      "vinculos": [
+        {
+          "inicio": "1991-07-19",
+          "fim": "2026-10-03"
+        }
+      ]
+    },
+    "calculos": {
+      "idade_na_der": {
+        "anos": 57,
+        "meses": 6,
+        "dias": 3
+      },
+      "tc_der_dias": 12861,
+      "tc_ec_dias": 10345,
+      "pontos_na_der": 92.74520547945205
+    },
+    "checklist": {
+      "art15": {
+        "requisitos": "Mulher: 30 anos de TC e pontuação de 86 em 2019, acrescida de 1 ponto por ano a partir de 2020 (93 pontos em 2026), até 100.",
+        "valores_do_caso": "TC de 30 anos atingido em 10/07/2021; pontos em 31/12/2025 = 91,233 e na DER = 92,745; em 2026 a exigência é 93 pontos.",
+        "data_em_que_cumpriu": null,
+        "cumpre": false
+      },
+      "art16": {
+        "requisitos": "Mulher: 30 anos de TC e idade mínima progressiva de 56 anos em 2019, acrescida de 6 meses por ano desde 2020 (59,5 anos em 2026), até 62 anos.",
+        "valores_do_caso": "TC de 30 anos atingido em 10/07/2021; idade na DER = 57 anos, 6 meses e 3 dias (57,51), inferior à exigência de 59,5 anos em 2026.",
+        "data_em_que_cumpriu": null,
+        "cumpre": false
+      },
+      "art17": {
+        "requisitos": "Mulher: mais de 28 anos de TC em 13/11/2019; 30 anos de TC mais 50% do tempo faltante em 13/11/2019. Faltavam 605 dias; adicional de 302,5 dias; total exigido de 11.252,5 dias.",
+        "valores_do_caso": "TC em 13/11/2019 = 10.345 dias (mais de 28 anos); total exigido = 11.252,5 dias, atingindo 11.253 dias em 09/05/2022.",
+        "data_em_que_cumpriu": "2022-05-09",
+        "cumpre": true
+      },
+      "art18": {
+        "requisitos": "Mulher: 60 anos em 2019, acrescidos de 6 meses por ano desde 2020 até 62 anos, e 15 anos de TC.",
+        "valores_do_caso": "TC de 15 anos já cumprido; idade na DER = 57 anos, 6 meses e 3 dias; a exigência já está em 62 anos em 2026.",
+        "data_em_que_cumpriu": null,
+        "cumpre": false
+      },
+      "art20": {
+        "requisitos": "Mulher: 57 anos de idade, 30 anos de TC e 100% do tempo faltante em 13/11/2019. Faltavam 605 dias; total exigido de 11.555 dias.",
+        "valores_do_caso": "TC em 13/11/2019 = 10.345 dias; total exigido de 11.555 dias atingido em 07/03/2023; 57 anos completados em 31/03/2026, quando ambos os requisitos estavam preenchidos.",
+        "data_em_que_cumpriu": "2026-03-31",
+        "cumpre": true
+      }
+    },
+    "fundamentos": [
+      {
+        "regra": "art17",
+        "dispositivo": "EC 103/2019, art. 17, caput e incisos I e II"
+      },
+      {
+        "regra": "art20",
+        "dispositivo": "EC 103/2019, art. 20, caput, incisos I, II e IV"
+      }
+    ],
+    "status": "enquadrado",
+    "justificativa": "Segurada filiada antes da reforma; não havia direito adquirido em 13/11/2019. Cumpriu o art. 17 em 09/05/2022 e o art. 20 em 31/03/2026; as demais regras não foram atingidas até a DER."
+  },
+  "controle": {
+    "motor": {
+      "status": "enquadrado",
+      "regras": [
+        "art17",
+        "art20"
+      ],
+      "calculos": {
+        "idade_anos": 57,
+        "idade_meses": 6,
+        "idade_dias": 3,
+        "idade_decimal": 57.50958904109589,
+        "tc_der_dias": 12861,
+        "tc_ec_dias": 10345,
+        "tc_der_anos": 35.2356,
+        "pontos": 92.74520547945205,
+        "faltante_ec_dias": 605
+      },
+      "motivo": ""
+    },
+    "regras_modelo": [
+      "art17",
+      "art20"
+    ],
+    "divergencias": [],
+    "revisao_humana": false
+  },
+  "decisao_proposta": {
+    "status": "enquadrado",
+    "regras": [
+      "art17",
+      "art20"
+    ],
+    "calculos": {
+      "idade_anos": 57,
+      "idade_meses": 6,
+      "idade_dias": 3,
+      "idade_decimal": 57.50958904109589,
+      "tc_der_dias": 12861,
+      "tc_ec_dias": 10345,
+      "tc_der_anos": 35.2356,
+      "pontos": 92.74520547945205,
+      "faltante_ec_dias": 605
+    },
+    "motivo": ""
+  },
+  "tokens": {
+    "entrada": 3723,
+    "saida": 7951
+  },
+  "erro": null
+}

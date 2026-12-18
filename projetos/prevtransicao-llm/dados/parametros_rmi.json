@@ -1,0 +1,19 @@
+{
+  "_nota": "Parâmetros oficiais usados pelo cálculo da RMI (prevtransicao/rmi.py). Conferir as fontes antes de uso fora do projeto.",
+  "limites": {
+    "2026": {
+      "piso": 1621.00,
+      "teto": 8475.55,
+      "fonte": "Portaria Interministerial MPS/MF nº 13, de 9 de janeiro de 2026, art. 2º (salário de benefício entre R$ 1.621,00 e R$ 8.475,55)"
+    }
+  },
+  "tabuas": {
+    "IBGE 2024": {
+      "vigencia_inicio": "2025-11-28",
+      "vigencia_fim": "2026-11-26",
+      "fonte": "IBGE, Tábuas Completas de Mortalidade para o Brasil 2024, ambos os sexos; divulgada em 28/11/2025. Vigência até a véspera da divulgação da tábua de 2025 (27/11/2026): conferir a data oficial de início de aplicação pelo INSS.",
+      "expectativa": {"55": 26.6, "56": 25.8, "57": 25.0, "58": 24.2, "59": 23.4,
+                      "60": 22.6, "61": 21.8, "62": 21.0, "65": 18.8}
+    }
+  }
+}

@@ -29,6 +29,7 @@ prevtransicao/
   rag.py           recuperação r1 (pré-registrada) e r2 (híbrida, exploratória), com cache
   injecao.py       teste exploratório de prompt injection (braços P1i e T1i)
   livre.py         casos avulsos: checklist por regra + controle determinístico
+  rmi.py           RMI por regra cumprida e regra mais vantajosa
   prompts.py       instrução comum e blocos de cada braço
   llm.py           cliente OpenAI-compatível (OpenRouter, Ollama...) e cliente simulado
   executar.py      roda os braços (retomável, paralelo)
@@ -38,7 +39,7 @@ dados/             casos (entradas e gabarito em arquivos separados), corpus
 docs/              matriz normativa e plano de análise
 notebooks/         PrevTransicao_Colab.ipynb (execução completa)
 scripts/           conferencia_manual.py (planilha de validação do gabarito)
-tests/             38 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
+tests/             46 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
 ```
 
 ## Como rodar
@@ -98,6 +99,18 @@ python -m prevtransicao.livre --relato-arquivo relato.txt --ferramentas
 ```
 
 O resultado é gravado em `resultados/livre/`. Com dados reais de segurados, use apenas ambiente autorizado e observe a LGPD.
+
+### Regra mais vantajosa (RMI por regra)
+
+`prevtransicao.rmi` calcula, sem LLM, a renda mensal inicial de cada regra cumprida e indica a mais vantajosa, como pede o direito ao melhor benefício (Decreto nº 3.048/1999, art. 176-E; Enunciado 1 do CRPS). Fórmulas da EC 103/2019: arts. 15, 16 e 18 com 60% da média + 2% por ano acima de 15 anos (mulher) ou 20 (homem) (art. 26, §§ 2º e 5º); art. 17 com média × fator previdenciário (Lei 8.213/1991, art. 29, §§ 7º a 9º); art. 20 com 100% da média (art. 26, § 3º, I). Piso, teto e tábua do IBGE ficam em `dados/parametros_rmi.json`, com as fontes.
+
+```bash
+python -m prevtransicao.rmi --sexo F --nascimento 1969-03-31 --der 2026-10-03 \
+    --vinculo 1991-07-19:2026-10-03 --salario-constante 5000      # ou --salarios salarios.csv
+python -m prevtransicao.livre ... --salarios salarios.csv          # caso avulso com demonstrativo
+```
+
+Os salários entram já atualizados monetariamente. Não implementados: descarte de contribuições (art. 26, § 6º), melhor benefício em data anterior à DER (STF, Tema 334) e reafirmação da DER.
 
 ## Dados e limites
 

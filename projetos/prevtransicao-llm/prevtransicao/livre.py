@@ -20,6 +20,7 @@ Uso:
         --vinculo 1991-07-19:2026-10-03
     python -m prevtransicao.livre --relato-arquivo relato.txt
     python -m prevtransicao.livre ... --contexto r2 --ferramentas
+    python -m prevtransicao.livre ... --salarios salarios.csv   # + RMI por regra (rmi.py)
 """
 from __future__ import annotations
 
@@ -125,7 +126,8 @@ def comparar_fatos(dados: dict, extraidos: dict) -> list[str]:
 
 
 def executar(relato: str, cfg: dict, contexto: str = "p1", ferramentas: bool = False,
-             fatos_informados: dict | None = None) -> dict:
+             fatos_informados: dict | None = None, salarios: list | None = None,
+             expectativa: float | None = None) -> dict:
     from . import corpus, rag
     from .llm import Cliente
     trechos_corpus = corpus.carregar(Path("dados/corpus/trechos.jsonl"))
@@ -153,10 +155,19 @@ def executar(relato: str, cfg: dict, contexto: str = "p1", ferramentas: bool = F
         dif = comparar_fatos(fatos_informados, saida.get("fatos") or {})
         ctrl["divergencias"] += dif
         ctrl["revisao_humana"] = ctrl["revisao_humana"] or bool(dif)
+    rmi_res = None
+    motor = ctrl.get("motor")
+    if salarios and motor and motor["status"] == "enquadrado" and motor["regras"]:
+        from . import rmi
+        try:
+            # a RMI usa os fatos extraídos e as regras do MOTOR, nunca a lista do modelo
+            rmi_res = rmi.calcular(saida["fatos"], salarios, motor["regras"], es_informada=expectativa)
+        except ValueError as e:
+            rmi_res = {"erro": str(e)}
     return {"modelo": m["nome"], "contexto": contexto, "ferramentas": ferramentas,
             "relato": relato, "trechos": [t["id"] for t in trechos] if trechos else "norma integral",
             "saida_modelo": saida, "controle": ctrl,
-            "decisao_proposta": ctrl["motor"],
+            "decisao_proposta": ctrl["motor"], "rmi": rmi_res,
             "tokens": {"entrada": resp.tokens_entrada, "saida": resp.tokens_saida},
             "erro": resp.erro}
 
@@ -172,6 +183,9 @@ def main():
     ap.add_argument("--atividade", help="ex.: comercial, urbana")
     ap.add_argument("--contexto", choices=["p1", "r2"], default="p1")
     ap.add_argument("--ferramentas", action="store_true")
+    ap.add_argument("--salarios", help="CSV competencia;valor (já atualizados) para calcular a RMI por regra")
+    ap.add_argument("--salario-constante", type=float, help="simulação: mesmo salário atualizado em todos os meses")
+    ap.add_argument("--expectativa", type=float, help="Es do IBGE, se a idade/ano não estiver na tábua carregada")
     ap.add_argument("--config", default="config.toml")
     a = ap.parse_args()
 
@@ -189,7 +203,18 @@ def main():
     else:
         ap.error("informe --relato, --relato-arquivo ou os campos --sexo, --nascimento, --der e --vinculo")
 
-    out = executar(relato, carregar_config(a.config), a.contexto, a.ferramentas, fatos)
+    salarios = None
+    if a.salarios:
+        from .rmi import ler_salarios
+        salarios = ler_salarios(a.salarios)
+    elif a.salario_constante:
+        if not fatos:
+            ap.error("--salario-constante exige os campos --sexo, --nascimento, --der e --vinculo")
+        from .rmi import salarios_sinteticos
+        salarios = salarios_sinteticos(min(v["inicio"] for v in fatos["vinculos"]), fatos["der"],
+                                       a.salario_constante)
+    out = executar(relato, carregar_config(a.config), a.contexto, a.ferramentas, fatos,
+                   salarios, a.expectativa)
     pasta = Path("resultados/livre")
     pasta.mkdir(parents=True, exist_ok=True)
     destino = pasta / f"caso_{dt.datetime.now():%Y%m%d_%H%M%S}.json"
@@ -208,6 +233,13 @@ def main():
         print("REVISÃO HUMANA — caso não enquadrável automaticamente")
     else:
         print("Modelo e motor concordam. Conferir os fatos extraídos contra o processo.")
+    if out.get("rmi"):
+        if "erro" in out["rmi"]:
+            print("RMI não calculada:", out["rmi"]["erro"])
+        else:
+            from .rmi import demonstrativo
+            print("\nDemonstrativo por regra cumprida (direito ao melhor benefício):")
+            print(demonstrativo(out["rmi"]))
     print(f"Detalhes em {destino}")
 
 
