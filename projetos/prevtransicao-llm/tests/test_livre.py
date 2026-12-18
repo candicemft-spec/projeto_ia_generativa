@@ -7,8 +7,12 @@ CALC_OK = {"idade_na_der": {"anos": 57, "meses": 6, "dias": 3},
            "tc_der_dias": 12861, "tc_ec_dias": 10345, "pontos_na_der": 92.745205}
 
 
-def _ck(cumpridas):
-    return {a: {"requisitos": "...", "valores_do_caso": "...", "data_em_que_cumpriu": None,
+DATAS = {"art17": "2022-05-09", "art20": "2026-03-31"}   # primeiras datas (motor) do caso FATOS
+
+
+def _ck(cumpridas, datas=None):
+    datas = DATAS if datas is None else datas
+    return {a: {"requisitos": "...", "valores_do_caso": "...", "data_em_que_cumpriu": datas.get(a),
                 "cumpre": a in cumpridas} for a in ("art15", "art16", "art17", "art18", "art20")}
 
 
@@ -55,3 +59,27 @@ def test_relato_de_campos_e_prompt():
 
 def test_extracao_errada_vai_para_revisao():
     assert livre.comparar_fatos(FATOS, dict(FATOS, data_nascimento="1970-03-31"))
+
+
+def test_data_de_cumprimento_errada_vai_para_revisao():
+    # caso da segurada de 1964: o modelo datou o art. 15 em 19/06/2021 (parâmetro de 2021),
+    # mas a regra já estava cumprida em 18/12/2020 (87 pontos, parâmetro de 2020)
+    fatos = {"sexo": "F", "data_nascimento": "1964-07-15", "der": "2026-10-03",
+             "vinculos": [{"inicio": "1990-06-01", "fim": "2026-10-03"}]}
+    calc = {"tc_der_dias": 13274, "tc_ec_dias": 10758, "pontos_na_der": 98.586301}
+    certas = {"art15": "2020-12-18", "art16": "2021-07-15", "art17": "2020-08-27",
+              "art18": "2026-07-15", "art20": "2021-07-15"}
+    todas = set(certas)
+    ok = livre.controlar({"fatos": fatos, "calculos": calc, "status": "enquadrado",
+                          "checklist": _ck(todas, certas)})
+    assert ok["divergencias"] == [] and ok["datas_motor"] == certas
+    errada = livre.controlar({"fatos": fatos, "calculos": calc, "status": "enquadrado",
+                              "checklist": _ck(todas, dict(certas, art15="2021-06-19"))})
+    assert errada["revisao_humana"]
+    assert errada["divergencias"] == ["data art15: modelo=2021-06-19 motor=2020-12-18"]
+
+
+def test_data_ausente_vai_para_revisao():
+    c = livre.controlar({"fatos": FATOS, "calculos": CALC_OK, "status": "enquadrado",
+                         "checklist": _ck({"art17", "art20"}, {"art17": "2022-05-09"})})
+    assert any("data art20: modelo não informou" in d for d in c["divergencias"])

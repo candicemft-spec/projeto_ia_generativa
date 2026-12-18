@@ -39,7 +39,7 @@ dados/             casos (entradas e gabarito em arquivos separados), corpus
 docs/              matriz normativa e plano de análise
 notebooks/         PrevTransicao_Colab.ipynb (execução completa)
 scripts/           conferencia_manual.py (planilha de validação do gabarito)
-tests/             46 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
+tests/             49 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
 ```
 
 ## Como rodar
@@ -90,7 +90,7 @@ python -m prevtransicao.injecao --split teste --modelo deepseek/deepseek-v4.1-fl
 
 1. **Norma no contexto:** texto integral dos cinco artigos (padrão, como no P1) ou recuperação r2 (`--contexto r2`).
 2. **Checklist por regra:** o modelo informa, para cada artigo, o requisito, o valor do caso e se cumpre; a lista de regras é derivada desses campos pelo código. Isso evita a contradição entre a lista do JSON e a justificativa.
-3. **Controle determinístico:** o motor do gabarito recalcula a partir dos fatos extraídos pelo modelo. Divergência de status, regras ou cálculos marca o caso para revisão humana. A decisão proposta é a do motor; o modelo extrai os fatos e explica.
+3. **Controle determinístico:** o motor do gabarito recalcula a partir dos fatos extraídos pelo modelo. Divergência de status, regras, cálculos ou da **primeira data de cumprimento** de cada regra (`gabarito.primeiras_datas`) marca o caso para revisão humana. A decisão proposta é a do motor; o modelo extrai os fatos e explica.
 
 ```bash
 python -m prevtransicao.livre --sexo F --nascimento 1969-03-31 --der 2026-10-03 \

@@ -156,3 +156,21 @@ def test_nenhuma_regra():
     f = _fatos("M", "1980-01-01", "2024-01-01", [("2005-01-01", "2024-01-01")])
     r = G.avaliar(f)
     assert r.status == "enquadrado" and r.regras == []
+
+
+def test_primeiras_datas_coincidem_com_as_regras_do_motor():
+    """Verificação dia a dia x atalho de 31/12 + DER: mesmas regras em todos os casos."""
+    import json
+    n = 0
+    for split in ("dev", "teste"):
+        for linha in open(f"dados/{split}_gabarito.jsonl", encoding="utf-8"):
+            g = json.loads(linha)
+            fatos = g["fatos"]
+            r = G.avaliar(fatos)
+            if r.status != "enquadrado":
+                continue
+            datas = G.primeiras_datas(fatos)
+            assert list(datas) == r.regras, g["id"]
+            assert all(d <= date.fromisoformat(str(fatos["der"])) for d in datas.values())
+            n += 1
+    assert n > 50

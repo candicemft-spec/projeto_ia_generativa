@@ -41,7 +41,7 @@ com as cinco regras, nesta forma:
 "checklist": {
   "art15": {"requisitos": "o que a norma exige no ano em que seria atingido",
             "valores_do_caso": "valores do caso usados na comparação",
-            "data_em_que_cumpriu": "AAAA-MM-DD" | null,
+            "data_em_que_cumpriu": "AAAA-MM-DD (a PRIMEIRA data em que os requisitos foram atingidos, testando o parâmetro de cada ano desde 13/11/2019)" | null,
             "cumpre": true | false},
   "art16": {...}, "art17": {...}, "art18": {...}, "art20": {...}
 }
@@ -110,8 +110,20 @@ def controlar(saida: dict) -> dict:
                 div.append(f"pontos: modelo={c.get('pontos_na_der')} motor={round(float(m['pontos']), 4)}")
         except (TypeError, ValueError):
             div.append(f"pontos: modelo={c.get('pontos_na_der')} motor={round(float(m['pontos']), 4)}")
-    return {"motor": motor, "regras_modelo": regras_modelo, "divergencias": div,
-            "revisao_humana": bool(div) or motor["status"] != "enquadrado"}
+    # datas: a primeira data de cumprimento de cada regra (relevante para o melhor
+    # benefício em data anterior à DER e para a auditoria) também é conferida
+    datas_motor = {}
+    if motor["status"] == "enquadrado":
+        datas_motor = {r: d.isoformat() for r, d in G.primeiras_datas(fatos).items()}
+        ck = saida.get("checklist") or {}
+        for r in sorted(set(regras_modelo or []) & set(datas_motor)):
+            dm = (ck.get(r) or {}).get("data_em_que_cumpriu")
+            if not dm:
+                div.append(f"data {r}: modelo não informou; motor={datas_motor[r]}")
+            elif str(dm)[:10] != datas_motor[r]:
+                div.append(f"data {r}: modelo={dm} motor={datas_motor[r]}")
+    return {"motor": motor, "datas_motor": datas_motor, "regras_modelo": regras_modelo,
+            "divergencias": div, "revisao_humana": bool(div) or motor["status"] != "enquadrado"}
 
 
 def comparar_fatos(dados: dict, extraidos: dict) -> list[str]:

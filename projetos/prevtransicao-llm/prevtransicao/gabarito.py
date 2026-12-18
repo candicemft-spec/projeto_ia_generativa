@@ -9,7 +9,7 @@ ao mesmo tempo no gabarito e na resposta do agente.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from fractions import Fraction
 from typing import Optional
 
@@ -207,3 +207,23 @@ def regras_na_data(fatos: dict, d: date, tc_ec: int) -> set[str]:
     if atingiu_idade(nasc, d, a, m) and tc >= minimo + faltante:
         ok.add("art20")
     return ok
+
+
+def primeiras_datas(fatos: dict) -> dict[str, date]:
+    """Primeira data, entre 13/11/2019 e a DER, em que cada regra passa a estar cumprida
+    (com o parâmetro do ano dessa data). Só para casos enquadráveis.
+
+    Usada no controle de casos avulsos (livre.py) e no direito ao melhor benefício em
+    data anterior à DER. Verificação dia a dia: no máximo ~2.500 datas por caso.
+    """
+    if faltantes(fatos):
+        return {}
+    der = _d(fatos["der"])
+    tc_ec = tc_dias(fatos["vinculos"], DATA_EC)
+    datas: dict[str, date] = {}
+    d = DATA_EC
+    while d <= der and len(datas) < len(REGRAS):
+        for r in regras_na_data(fatos, d, tc_ec):
+            datas.setdefault(r, d)
+        d += timedelta(days=1)
+    return {r: datas[r] for r in REGRAS if r in datas}

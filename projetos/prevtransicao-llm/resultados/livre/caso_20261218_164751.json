@@ -1,0 +1,250 @@
+{
+  "modelo": "deepseek/deepseek-v4.1-flash-1017",
+  "contexto": "p1",
+  "ferramentas": false,
+  "relato": "Trata-se de requerimento de aposentadoria protocolado em 03/10/2026. A segurada, do sexo feminino, nasceu em 15/07/1964. Constam como reconhecidos os seguintes períodos de contribuição: vínculo 1: de 01/06/1990 até a DER. Não há períodos especiais, vínculos concomitantes nem outras contribuições a considerar.",
+  "trechos": "norma integral",
+  "saida_modelo": {
+    "fatos": {
+      "sexo": "F",
+      "data_nascimento": "1964-07-15",
+      "der": "2026-10-03",
+      "vinculos": [
+        {
+          "inicio": "1990-06-01",
+          "fim": "2026-10-03"
+        }
+      ]
+    },
+    "calculos": {
+      "idade_na_der": {
+        "anos": 62,
+        "meses": 2,
+        "dias": 18
+      },
+      "tc_der_dias": 13274,
+      "tc_ec_dias": 10758,
+      "pontos_na_der": 98.5863013699
+    },
+    "checklist": {
+      "art15": {
+        "requisitos": "30 anos de TC para mulher e pontuação mínima de 86 em 2019, acrescida de 1 ponto por ano a partir de 2020 (87 em 2020).",
+        "valores_do_caso": "TC em 13/11/2019 = 10758 dias (29,47 anos); 30 anos de TC atingidos em 2020-05-23; em 2020-12-18: idade = 56 anos + 156 dias, TC = 11159 dias, pontos = 87,00; limiar de 2020 = 87.",
+        "data_em_que_cumpriu": "2020-12-18",
+        "cumpre": true
+      },
+      "art16": {
+        "requisitos": "30 anos de TC para mulher e idade mínima de 56 anos em 2019, acrescida de 6 meses por ano a partir de 2020 (57 anos em 2021).",
+        "valores_do_caso": "TC de 30 anos atingido em 2020-05-23; idade de 57 anos completada em 2021-07-15; limiar de 2021 = 57 anos.",
+        "data_em_que_cumpriu": "2021-07-15",
+        "cumpre": true
+      },
+      "art17": {
+        "requisitos": "Mais de 28 anos de TC em 13/11/2019, 30 anos de TC e pedágio de 50% do tempo faltante para 30 anos na data da reforma.",
+        "valores_do_caso": "TC em 13/11/2019 = 10758 dias (> 28 anos); faltavam 192 dias para 30 anos; pedágio de 50% = 96 dias; total exigido = 11046 dias, atingido em 2020-08-27.",
+        "data_em_que_cumpriu": "2020-08-27",
+        "cumpre": true
+      },
+      "art18": {
+        "requisitos": "15 anos de TC e idade de 60 anos para mulher em 2019, acrescida de 6 meses por ano até 62 anos.",
+        "valores_do_caso": "TC superior a 15 anos; idade de 62 anos completada em 2026-07-15; limiar de 2026 = 62 anos.",
+        "data_em_que_cumpriu": "2026-07-15",
+        "cumpre": true
+      },
+      "art20": {
+        "requisitos": "57 anos de idade para mulher, 30 anos de TC e pedágio de 100% do tempo faltante para 30 anos na data da reforma.",
+        "valores_do_caso": "Faltavam 192 dias para 30 anos em 13/11/2019; pedágio de 100% = 192 dias; total exigido = 11142 dias, atingido em 2020-12-01; idade de 57 anos completada em 2021-07-15.",
+        "data_em_que_cumpriu": "2021-07-15",
+        "cumpre": true
+      }
+    },
+    "fundamentos": [
+      {
+        "regra": "art15",
+        "dispositivo": "EC 103/2019, art. 15, I e II e § 1º"
+      },
+      {
+        "regra": "art16",
+        "dispositivo": "EC 103/2019, art. 16, I e II e § 1º"
+      },
+      {
+        "regra": "art17",
+        "dispositivo": "EC 103/2019, art. 17, I e II"
+      },
+      {
+        "regra": "art18",
+        "dispositivo": "EC 103/2019, art. 18, I e II e § 1º"
+      },
+      {
+        "regra": "art20",
+        "dispositivo": "EC 103/2019, art. 20, I, II e IV"
+      }
+    ],
+    "status": "enquadrado",
+    "justificativa": "Não há direito adquirido em 13/11/2019 (TC de 10758 dias, inferior a 30 anos, e idade inferior a 60 anos). Na DER, a segurada cumpre as cinco regras de transição analisadas."
+  },
+  "controle": {
+    "motor": {
+      "status": "enquadrado",
+      "regras": [
+        "art15",
+        "art16",
+        "art17",
+        "art18",
+        "art20"
+      ],
+      "calculos": {
+        "idade_anos": 62,
+        "idade_meses": 2,
+        "idade_dias": 18,
+        "idade_decimal": 62.21917808219178,
+        "tc_der_dias": 13274,
+        "tc_ec_dias": 10758,
+        "tc_der_anos": 36.3671,
+        "pontos": 98.58630136986301,
+        "faltante_ec_dias": 192
+      },
+      "motivo": ""
+    },
+    "datas_motor": {
+      "art15": "2020-12-18",
+      "art16": "2021-07-15",
+      "art17": "2020-08-27",
+      "art18": "2026-07-15",
+      "art20": "2021-07-15"
+    },
+    "regras_modelo": [
+      "art15",
+      "art16",
+      "art17",
+      "art18",
+      "art20"
+    ],
+    "divergencias": [],
+    "revisao_humana": false
+  },
+  "decisao_proposta": {
+    "status": "enquadrado",
+    "regras": [
+      "art15",
+      "art16",
+      "art17",
+      "art18",
+      "art20"
+    ],
+    "calculos": {
+      "idade_anos": 62,
+      "idade_meses": 2,
+      "idade_dias": 18,
+      "idade_decimal": 62.21917808219178,
+      "tc_der_dias": 13274,
+      "tc_ec_dias": 10758,
+      "tc_der_anos": 36.3671,
+      "pontos": 98.58630136986301,
+      "faltante_ec_dias": 192
+    },
+    "motivo": ""
+  },
+  "rmi": {
+    "der": "2026-10-03",
+    "sexo": "F",
+    "tc_dias": 13274,
+    "idade_decimal": 62.2192,
+    "media": {
+      "competencias": 387,
+      "media_bruta": 5000.0,
+      "media": 5000.0,
+      "limitada_ao_teto": false
+    },
+    "salario_beneficio": 5000.0,
+    "piso": 1621.0,
+    "teto": 8475.55,
+    "fonte_limites": "Portaria Interministerial MPS/MF nº 13, de 9 de janeiro de 2026, art. 2º (salário de benefício entre R$ 1.621,00 e R$ 8.475,55)",
+    "opcoes": [
+      {
+        "regra": "art15",
+        "formula": "60% + 2% x (36 - 15) anos = 102% da média",
+        "salario_beneficio": 5000.0,
+        "multiplicador": 1.02,
+        "rmi_bruta": 5100.0,
+        "rmi": 5100.0,
+        "ajuste": "",
+        "detalhes": {
+          "anos_completos": 36,
+          "limiar": 15,
+          "base_legal": "EC 103/2019, art. 26, §§ 2º e 5º"
+        }
+      },
+      {
+        "regra": "art16",
+        "formula": "60% + 2% x (36 - 15) anos = 102% da média",
+        "salario_beneficio": 5000.0,
+        "multiplicador": 1.02,
+        "rmi_bruta": 5100.0,
+        "rmi": 5100.0,
+        "ajuste": "",
+        "detalhes": {
+          "anos_completos": 36,
+          "limiar": 15,
+          "base_legal": "EC 103/2019, art. 26, §§ 2º e 5º"
+        }
+      },
+      {
+        "regra": "art17",
+        "formula": "média x fator previdenciário (1,0689)",
+        "salario_beneficio": 5000.0,
+        "multiplicador": 1.0689,
+        "rmi_bruta": 5344.5,
+        "rmi": 5344.5,
+        "ajuste": "",
+        "detalhes": {
+          "tc_anos_com_bonus": 41.3671,
+          "idade": 62.2192,
+          "es": 21.0,
+          "aliquota": 0.31,
+          "fator": 1.0689,
+          "tabua": "IBGE 2024",
+          "base_legal": "EC 103/2019, art. 17, parágrafo único; Lei 8.213/1991, art. 29, §§ 7º a 9º"
+        }
+      },
+      {
+        "regra": "art18",
+        "formula": "60% + 2% x (36 - 15) anos = 102% da média",
+        "salario_beneficio": 5000.0,
+        "multiplicador": 1.02,
+        "rmi_bruta": 5100.0,
+        "rmi": 5100.0,
+        "ajuste": "",
+        "detalhes": {
+          "anos_completos": 36,
+          "limiar": 15,
+          "base_legal": "EC 103/2019, art. 26, §§ 2º e 5º"
+        }
+      },
+      {
+        "regra": "art20",
+        "formula": "100% da média",
+        "salario_beneficio": 5000.0,
+        "multiplicador": 1.0,
+        "rmi_bruta": 5000.0,
+        "rmi": 5000.0,
+        "ajuste": "",
+        "detalhes": {
+          "base_legal": "EC 103/2019, art. 20, § 2º, II, c/c art. 26, § 3º, I"
+        }
+      }
+    ],
+    "mais_vantajosa": "art17",
+    "diferenca_mensal": 344.5,
+    "nao_implementado": [
+      "descarte de contribuições (art. 26, § 6º)",
+      "melhor benefício em data anterior à DER (STF, Tema 334)",
+      "atualização monetária dos salários (entrar com valores já atualizados)"
+    ]
+  },
+  "tokens": {
+    "entrada": 3755,
+    "saida": 12650
+  },
+  "erro": null
+}
