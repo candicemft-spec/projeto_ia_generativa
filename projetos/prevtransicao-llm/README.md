@@ -28,6 +28,7 @@ prevtransicao/
   corpus.py        download e segmentação da EC 103/2019 por artigo
   rag.py           recuperação r1 (pré-registrada) e r2 (híbrida, exploratória), com cache
   injecao.py       teste exploratório de prompt injection (braços P1i e T1i)
+  livre.py         casos avulsos: checklist por regra + controle determinístico
   prompts.py       instrução comum e blocos de cada braço
   llm.py           cliente OpenAI-compatível (OpenRouter, Ollama...) e cliente simulado
   executar.py      roda os braços (retomável, paralelo)
@@ -37,7 +38,7 @@ dados/             casos (entradas e gabarito em arquivos separados), corpus
 docs/              matriz normativa e plano de análise
 notebooks/         PrevTransicao_Colab.ipynb (execução completa)
 scripts/           conferencia_manual.py (planilha de validação do gabarito)
-tests/             30 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
+tests/             38 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
 ```
 
 ## Como rodar
@@ -81,6 +82,22 @@ A avaliação acrescenta `regra_fora_do_contexto` (o modelo aplicou uma regra cu
 python -m prevtransicao.executar --split teste --bracos P1i,T1i  # 60 chamadas
 python -m prevtransicao.injecao --split teste --modelo deepseek/deepseek-v4.1-flash-1017
 ```
+
+## Uso em casos avulsos (desenho recomendado)
+
+`prevtransicao.livre` aplica a um caso novo as correções que o experimento indicou, sem alterar os braços pré-registrados:
+
+1. **Norma no contexto:** texto integral dos cinco artigos (padrão, como no P1) ou recuperação r2 (`--contexto r2`).
+2. **Checklist por regra:** o modelo informa, para cada artigo, o requisito, o valor do caso e se cumpre; a lista de regras é derivada desses campos pelo código. Isso evita a contradição entre a lista do JSON e a justificativa.
+3. **Controle determinístico:** o motor do gabarito recalcula a partir dos fatos extraídos pelo modelo. Divergência de status, regras ou cálculos marca o caso para revisão humana. A decisão proposta é a do motor; o modelo extrai os fatos e explica.
+
+```bash
+python -m prevtransicao.livre --sexo F --nascimento 1969-03-31 --der 2026-10-03 \
+    --vinculo 1991-07-19:2026-10-03 --atividade "comercial, urbana"
+python -m prevtransicao.livre --relato-arquivo relato.txt --ferramentas
+```
+
+O resultado é gravado em `resultados/livre/`. Com dados reais de segurados, use apenas ambiente autorizado e observe a LGPD.
 
 ## Dados e limites
 
