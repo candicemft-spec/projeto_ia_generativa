@@ -66,6 +66,11 @@ def calcular_pontos(data_nascimento: str, vinculos: list, data_referencia: str) 
 
 
 def calcular_pedagio(vinculos: list, sexo: str, percentual: float) -> dict:
+    # Só existem dois pedágios na EC 103/2019: 50% (art. 17) e 100% (art. 20).
+    # Recusar outros valores evita que 0,5 (fração) vire um pedágio de 0,5%.
+    if float(percentual) not in (50.0, 100.0):
+        raise ValueError(f"percentual deve ser 50 (art. 17) ou 100 (art. 20), em pontos "
+                         f"percentuais; recebido {percentual}")
     minimo = (30 if str(sexo).upper().startswith("F") else 35) * ANO_DIAS
     tc_ec = calcular_tempo_contribuicao(vinculos, DATA_EC_ISO)["dias"]
     faltante = max(0, minimo - tc_ec)
@@ -124,7 +129,8 @@ ESQUEMAS = [
                        "(30 anos F / 35 anos M) e tempo total exigido com pedágio percentual.",
         "parameters": {"type": "object", "properties": {
             "vinculos": _VINCULOS, "sexo": {"type": "string", "enum": ["F", "M"]},
-            "percentual": {"type": "number"}},
+            "percentual": {"type": "number", "enum": [50, 100],
+                           "description": "50 para o art. 17 ou 100 para o art. 20 (não use fração)"}},
             "required": ["vinculos", "sexo", "percentual"]}}},
 ]
 

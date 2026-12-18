@@ -55,3 +55,13 @@ def test_reenvio_quando_resposta_vazia():
     r = c.responder([{"role": "user", "content": "oi"}])
     assert r.reenvio and r.texto == '{"status": "encaminhar"}' and r.rodadas == 2
     assert c.c.mensagens_recebidas[-1][-1]["content"].startswith("Sua resposta anterior")
+
+
+def test_pedagio_recusa_percentual_em_fracao():
+    import json
+    from prevtransicao import ferramentas as F
+    v = [{"inicio": "1991-07-19", "fim": "2026-10-03"}]
+    erro = json.loads(F.executar("calcular_pedagio", {"vinculos": v, "sexo": "F", "percentual": 0.5}))
+    assert "erro" in erro and "50" in erro["erro"]
+    ok = json.loads(F.executar("calcular_pedagio", {"vinculos": v, "sexo": "F", "percentual": 50}))
+    assert ok["pedagio_dias"] == 302.5 and ok["tc_exigido_dias"] == 11252.5
