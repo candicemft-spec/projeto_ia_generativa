@@ -3,7 +3,7 @@
 Prompting, RAG e ferramentas de cálculo na triagem de aposentadorias do RGPS à luz da EC 103/2019.
 
 Projeto final da disciplina de Inteligência Artificial Generativa (Mestrado em Ciência de Dados e IA, IDP; Prof. Marcelo Pita).
-Equipe: Bruno Aires de Sousa, Candice Maria Freire Trigueiro Escórcio, Lucas Dornelles Cherobim e Rafael Ayoroa Ramos.
+Equipe: Bruno Aires, Candice Trigueiro, Lucas Cherobim e Rafael Ayoroa.
 
 | Onde | O quê |
 | --- | --- |
