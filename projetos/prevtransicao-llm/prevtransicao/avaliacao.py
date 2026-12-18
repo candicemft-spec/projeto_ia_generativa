@@ -330,7 +330,10 @@ def testes(por_braco: dict) -> dict:
     return out
 
 
-def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("resultados")):
+def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("resultados"),
+            todos: bool = False):
+    """todos=True ignora a amostra estratificada e avalia todas as respostas já executadas
+    (arquivos com sufixo _todos, para não sobrescrever a avaliação da amostra)."""
     gabs = {g["id"]: g for g in ler_jsonl(pasta_dados / f"{split}_gabarito.jsonl")}
     pasta = pasta_res / nome_pasta(modelo)
     resps = ler_jsonl(pasta / f"{split}_respostas.jsonl")
@@ -340,6 +343,12 @@ def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("
         if r.get("erro") and (r["id"], r["braco"]) in ult:
             continue
         ult[(r["id"], r["braco"])] = r
+    amostra = None
+    arq_amostra = pasta / f"{split}_amostra.json"
+    if arq_amostra.exists() and not todos:   # avaliação restrita à amostra estratificada
+        amostra = json.loads(arq_amostra.read_text(encoding="utf-8"))
+        ids = set(amostra["ids"])
+        ult = {k: v for k, v in ult.items() if k[0] in ids}
     linhas = [avaliar_linha(r, gabs[r["id"]]) for r in ult.values() if r["id"] in gabs]
     por_braco = defaultdict(list)
     for ln in linhas:
@@ -348,12 +357,14 @@ def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("
     ordem = [b for b in ("P0", "P1", "R1", "T1", "R2") if b in por_braco]
     por_braco = {b: por_braco[b] for b in ordem}
     metricas = {"modelo": modelo, "split": split,
+                "amostra": {"n": amostra["n"], "semente": amostra["semente"]} if amostra else None,
+                "casos_avaliados": len({ln["id"] for ln in linhas}),
                 "bracos": {b: agregar(por_braco[b]) for b in ordem},
                 "testes": testes(por_braco)}
-    with open(pasta / f"{split}_metricas.json", "w", encoding="utf-8") as f:
+    with open(pasta / f"{split}_metricas{'_todos' if todos else ''}.json", "w", encoding="utf-8") as f:
         json.dump(metricas, f, ensure_ascii=False, indent=2)
     campos = [k for k in linhas[0] if not k.startswith("_")]
-    with open(pasta / f"{split}_avaliados.csv", "w", newline="", encoding="utf-8") as f:
+    with open(pasta / f"{split}_avaliados{'_todos' if todos else ''}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
         w.writeheader()
         for ln in sorted(linhas, key=lambda x: (x["id"], x["braco"])):
@@ -361,7 +372,7 @@ def avaliar(split: str, modelo: str, pasta_dados=Path("dados"), pasta_res=Path("
     resumo = ["braco", "n_decidiveis", "em", "erro_calculo", "extracao_ok", "tci",
               "encaminhamento_correto", "json_invalido", "citacao_ok", "recall5",
               "tokens_entrada_medio", "latencia_p50"]
-    with open(pasta / f"{split}_tabela_bracos.csv", "w", newline="", encoding="utf-8") as f:
+    with open(pasta / f"{split}_tabela_bracos{'_todos' if todos else ''}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(resumo)
         for b in ordem:
@@ -393,8 +404,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev")
     ap.add_argument("--modelo", required=True)
+    ap.add_argument("--todos", action="store_true",
+                    help="avaliar todas as respostas executadas, ignorando a amostra estratificada")
     a = ap.parse_args()
-    imprimir(avaliar(a.split, a.modelo))
+    imprimir(avaliar(a.split, a.modelo, todos=a.todos))
 
 
 if __name__ == "__main__":

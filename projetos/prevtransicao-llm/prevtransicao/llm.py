@@ -38,9 +38,10 @@ class Cliente:
     def __init__(self, modelo: str, base_url: str, api_key: str,
                  temperatura: float = 0.0, max_tokens: int = 4000,
                  max_rodadas_ferramenta: int = 12, tentativas: int = 4,
-                 extra: dict | None = None):
+                 extra: dict | None = None, timeout: float = 180):
         from openai import OpenAI
-        self.c = OpenAI(base_url=base_url, api_key=api_key, timeout=180)
+        # timeout por requisição (s): modelos locais em CPU precisam de mais
+        self.c = OpenAI(base_url=base_url, api_key=api_key, timeout=timeout)
         self.modelo = modelo
         self.temperatura = temperatura
         self.max_tokens = max_tokens

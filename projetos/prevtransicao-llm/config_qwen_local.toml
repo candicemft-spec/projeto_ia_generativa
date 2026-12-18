@@ -1,0 +1,23 @@
+# Segundo modelo da proposta: Qwen 2.5 7B Instruct, rodando no Ollama local.
+# (O Qwen 2.5 7B não é mais oferecido pelo OpenRouter desde 10/11/2026.)
+# Antes de rodar, crie no Ollama a variante com contexto de 16 mil tokens
+# (o padrão do Ollama corta prompts longos sem avisar): ver README, seção "Segundo modelo".
+
+[modelo]
+nome = "qwen2.5-7b-ctx16k"
+base_url = "http://localhost:11434/v1"
+api_key_env = "OLLAMA_API_KEY"      # não é necessária para localhost
+temperatura = 0.0
+max_tokens = 4000                    # limite de saída do Qwen 2.5 é 8 mil tokens
+timeout = 1800                       # até 30 min por requisição em CPU
+
+[modelo.extra]
+
+[rag]
+backend = "ollama"
+modelo = "qwen3-embedding:0.6b"
+ollama_url = "http://localhost:11434"
+k = 5
+
+[execucao]
+trabalhadores = 1                    # o Ollama atende uma requisição por vez

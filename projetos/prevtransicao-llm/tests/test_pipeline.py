@@ -113,3 +113,31 @@ def test_conclusao_indevida_e_mcnemar_holm():
     assert mc["a_falso_b_verdadeiro"] == 15 and mc["a_verdadeiro_b_falso"] == 0 and mc["p"] < 0.001
     aj = A.holm({"H1": 0.01, "H2": 0.04, "H3": 0.03})
     assert abs(aj["H1"] - 0.03) < 1e-9 and abs(aj["H3"] - 0.06) < 1e-9 and abs(aj["H2"] - 0.06) < 1e-9
+
+
+def test_amostra_estratificada_proporcional_e_reaproveita_feitos(tmp_path):
+    import json, shutil
+    from collections import Counter
+    from prevtransicao import executar as E, avaliacao as A
+    gabs = [json.loads(l) for l in open("dados/teste_gabarito.jsonl", encoding="utf-8")]
+    feitos = {"T001", "T002", "T003"}
+    ids = E.amostra_estratificada(gabs, 60, feitos)
+    assert len(ids) == 60 and feitos <= set(ids)
+    grupo = {g["id"]: g["grupo"] for g in gabs}
+    c = Counter(grupo[i] for i in ids)
+    assert c == {"fronteira": 16, "uma_regra": 10, "nenhuma": 10, "multiplas": 10,
+                 "insuficiente": 8, "direito_adquirido": 6}
+    assert ids == E.amostra_estratificada(gabs, 60, feitos)          # reprodutível
+    # execução simulada com amostra: grava o arquivo e a avaliação usa só esses casos
+    shutil.copytree("dados", tmp_path / "dados", ignore=shutil.ignore_patterns("corpus"))
+    E.executar("teste", ["P0", "P1"], {}, simulado=True, pasta_dados=tmp_path / "dados",
+               pasta_res=tmp_path / "res", amostra=30)
+    m = A.avaliar("teste", "simulado", pasta_dados=tmp_path / "dados", pasta_res=tmp_path / "res")
+    assert m["amostra"]["n"] == 30 and m["bracos"]["P1"]["n"] == 30
+
+    # --todos: avalia tudo o que foi executado, sem sobrescrever a avaliação da amostra
+    E.executar("teste", ["P0", "P1"], {}, simulado=True, pasta_dados=tmp_path / "dados",
+               pasta_res=tmp_path / "res", limite=40)
+    mt = A.avaliar("teste", "simulado", pasta_dados=tmp_path / "dados", pasta_res=tmp_path / "res", todos=True)
+    assert mt["casos_avaliados"] > 30 and (tmp_path / "res" / "simulado" / "teste_metricas_todos.json").exists()
+    assert json.loads((tmp_path / "res" / "simulado" / "teste_metricas.json").read_text(encoding="utf-8"))["amostra"]["n"] == 30

@@ -42,13 +42,48 @@ def carregar_config(caminho: str = "config.toml") -> dict:
         return tomllib.load(f)
 
 
+def amostra_estratificada(gabaritos: list[dict], n: int, feitos: set[str] | None = None,
+                          semente: int = 20261218) -> list[str]:
+    """n casos com a mesma proporção de cada grupo do split (maiores restos).
+
+    Dentro de cada grupo, os casos já executados entram primeiro (para não desperdiçar
+    processamento); o resto é sorteado com semente fixa. A escolha não depende das
+    respostas do modelo, só da ordem de execução e da semente.
+    """
+    import random
+    from collections import defaultdict
+    grupos = defaultdict(list)
+    for g in gabaritos:
+        grupos[g["grupo"]].append(g["id"])
+    total = len(gabaritos)
+    n = min(n, total)
+    cota = {k: n * len(v) / total for k, v in grupos.items()}
+    base = {k: int(c) for k, c in cota.items()}
+    for k in sorted(cota, key=lambda k: -(cota[k] - base[k]))[: n - sum(base.values())]:
+        base[k] += 1
+    rng = random.Random(semente)
+    escolhidos = []
+    for k in sorted(grupos):
+        ids = sorted(grupos[k])
+        prontos = [i for i in ids if feitos and i in feitos]
+        resto = [i for i in ids if i not in prontos]
+        rng.shuffle(resto)
+        escolhidos += (prontos + resto)[: base[k]]
+    return sorted(escolhidos)
+
+
+def arquivo_amostra(pasta_res: Path, modelo: str, split: str) -> Path:
+    return pasta_res / nome_pasta(modelo) / f"{split}_amostra.json"
+
+
 def nome_pasta(modelo: str) -> str:
     return modelo.replace("/", "__").replace(":", "_")
 
 
 def executar(split: str, bracos: list[str], cfg: dict, limite: int | None = None,
              simulado: bool = False, trabalhadores: int | None = None,
-             pasta_dados: Path = Path("dados"), pasta_res: Path = Path("resultados")):
+             pasta_dados: Path = Path("dados"), pasta_res: Path = Path("resultados"),
+             amostra: int | None = None):
     entradas = ler_jsonl(pasta_dados / f"{split}_entradas.jsonl")
     if limite:
         entradas = entradas[:limite]
@@ -71,7 +106,7 @@ def executar(split: str, bracos: list[str], cfg: dict, limite: int | None = None
         cliente = Cliente(m["nome"], m["base_url"], chave or "ollama",
                           temperatura=m.get("temperatura", 0.0),
                           max_tokens=m.get("max_tokens", 4000),
-                          extra=m.get("extra", {}))
+                          extra=m.get("extra", {}), timeout=m.get("timeout", 180))
         modelo = m["nome"]
 
     # Contexto normativo
@@ -99,6 +134,21 @@ def executar(split: str, bracos: list[str], cfg: dict, limite: int | None = None
     feitos = set()
     if saida.exists():
         feitos = {(x["id"], x["braco"]) for x in ler_jsonl(saida) if not x.get("erro")}
+    if amostra:
+        arq = arquivo_amostra(pasta_res, modelo, split)
+        if arq.exists():
+            reg = json.loads(arq.read_text(encoding="utf-8"))
+            if reg["n"] != amostra:
+                raise SystemExit(f"já existe amostra de {reg['n']} casos em {arq}; use --amostra {reg['n']} "
+                                 "ou apague o arquivo para sortear outra")
+            ids_amostra = set(reg["ids"])
+        else:
+            gabs_split = ler_jsonl(pasta_dados / f"{split}_gabarito.jsonl")
+            ids_amostra = set(amostra_estratificada(gabs_split, amostra, {i for i, _ in feitos}))
+            arq.write_text(json.dumps({"n": amostra, "semente": 20261218, "ids": sorted(ids_amostra)},
+                                      ensure_ascii=False, indent=1), encoding="utf-8")
+        entradas = [e for e in entradas if e["id"] in ids_amostra]
+        print(f"amostra estratificada: {len(entradas)} casos ({arq.name})")
     tarefas = [(e, b) for e in entradas for b in bracos if (e["id"], b) not in feitos
                and (b not in injecao.BRACOS_INJ or e["id"] in ids_injecao)]
     print(f"{len(tarefas)} execuções pendentes ({modelo}, {split})")
@@ -145,12 +195,14 @@ def main():
     ap.add_argument("--split", default="dev")
     ap.add_argument("--bracos", default=",".join(BRACOS))
     ap.add_argument("--limite", type=int)
+    ap.add_argument("--amostra", type=int, help="amostra estratificada de N casos (mesma proporção por grupo)")
     ap.add_argument("--config", default="config.toml")
     ap.add_argument("--simulado", action="store_true")
     ap.add_argument("--trabalhadores", type=int)
     a = ap.parse_args()
     cfg = {} if a.simulado else carregar_config(a.config)
-    executar(a.split, a.bracos.split(","), cfg, a.limite, a.simulado, a.trabalhadores)
+    executar(a.split, a.bracos.split(","), cfg, a.limite, a.simulado, a.trabalhadores,
+             amostra=a.amostra)
 
 
 if __name__ == "__main__":

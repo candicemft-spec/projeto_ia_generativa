@@ -156,7 +156,7 @@ def executar(relato: str, cfg: dict, contexto: str = "p1", ferramentas: bool = F
         raise SystemExit(f"defina a variável de ambiente {m.get('api_key_env')}")
     cli = Cliente(m["nome"], m["base_url"], chave or "ollama",
                   temperatura=m.get("temperatura", 0.0), max_tokens=m.get("max_tokens", 4000),
-                  extra=m.get("extra", {}))
+                  extra=m.get("extra", {}), timeout=m.get("timeout", 180))
     resp = cli.responder(mensagens(relato, contexto, normas, trechos, ferramentas),
                          usar_ferramentas=ferramentas)
     saida = extrair_json(resp.texto or "") or {}

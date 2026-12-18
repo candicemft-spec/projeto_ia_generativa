@@ -1,0 +1,22 @@
+id,braco,familia,grupo,status_gab,regras_gab,valido,status,regras,correto,em,conclusao_indevida,extracao_ok,calculo_avaliavel,calculo_ok,erro_calculo,calc_tc_der,calc_tc_ec,calc_pontos,calc_idade,tipo_erro,citacao_ok,recall5,regra_fora_do_contexto,n_ferramentas,tokens_entrada,tokens_saida,latencia_s,erro_api,reenvio
+T001,R1,TF001,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art20,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4582,448,357.113,,False
+T001,T1,TF001,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,True,False,True,True,calculo,True,0.8,False,4,11219,834,529.708,,False
+T002,R1,TF002,uma_regra,enquadrado,art18,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4612,409,304.328,,False
+T002,T1,TF002,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,True,False,True,True,calculo,True,0.8,False,5,11428,1132,616.213,,False
+T003,R1,TF003,uma_regra,enquadrado,art18,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4651,479,179.755,,False
+T003,T1,TF003,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,False,4,11521,1076,469.959,,False
+T004,R1,TF004,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4567,460,321.782,,False
+T004,T1,TF004,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art18 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,True,4,11160,844,499.212,,False
+T005,R1,TF005,uma_regra,enquadrado,art17,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,True,calculo,True,0.8,False,0,4648,452,276.188,,False
+T005,T1,TF005,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art18 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,True,4,11512,1129,550.87,,False
+T006,R1,TF006,uma_regra,enquadrado,art17,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4658,420,257.885,,False
+T006,T1,TF006,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art18 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,True,5,11519,1076,535.67,,False
+T007,R1,TF007,uma_regra,enquadrado,art17,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,True,calculo,True,0.8,False,0,4533,485,275.066,,False
+T007,T1,TF007,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art18 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,True,6,11177,890,464.555,,False
+T008,R1,TF008,uma_regra,enquadrado,art18,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4595,381,284.274,,False
+T008,T1,TF008,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,True,False,True,True,calculo,True,0.8,False,4,11162,818,444.582,,False
+T009,R1,TF009,uma_regra,enquadrado,art18,True,enquadrado,art15 art16,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4575,387,243.556,,False
+T009,T1,TF009,uma_regra,enquadrado,art18,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,True,False,True,True,calculo,True,0.8,False,4,11202,854,537.716,,False
+T010,R1,TF010,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,False,True,False,False,False,False,calculo,True,0.8,False,0,4540,466,341.445,,False
+T010,T1,TF010,uma_regra,enquadrado,art17,True,enquadrado,art15 art16 art17 art20,False,False,False,True,True,True,False,True,True,True,True,aplicacao_normativa,True,0.8,False,4,11052,898,626.443,,False
+T043,R1,TF043,nenhuma,enquadrado,,True,abstencao,,False,False,False,True,False,,,,,,,triagem,,0.8,,0,4539,260,231.812,,False

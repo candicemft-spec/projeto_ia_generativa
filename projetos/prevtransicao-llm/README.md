@@ -39,7 +39,7 @@ dados/             casos (entradas e gabarito em arquivos separados), corpus
 docs/              matriz normativa e plano de análise
 notebooks/         PrevTransicao_Colab.ipynb (execução completa)
 scripts/           conferencia_manual.py (planilha de validação do gabarito)
-tests/             49 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
+tests/             50 testes (gabarito, validação cruzada A×B, pipeline, braços exploratórios)
 ```
 
 ## Como rodar
@@ -111,6 +111,25 @@ python -m prevtransicao.livre ... --salarios salarios.csv          # caso avulso
 ```
 
 Os salários entram já atualizados monetariamente. Não implementados: descarte de contribuições (art. 26, § 6º), melhor benefício em data anterior à DER (STF, Tema 334) e reafirmação da DER.
+
+## Segundo modelo: Qwen 2.5 7B (Ollama local)
+
+O Qwen 2.5 7B Instruct, previsto na proposta, não é mais oferecido pelo OpenRouter (desde 10/11/2026); roda-se no Ollama local com `config_qwen_local.toml`. O Ollama corta sem aviso prompts maiores que o contexto padrão, por isso cria-se antes uma variante com 16 mil tokens de contexto:
+
+```powershell
+@'
+FROM qwen2.5:7b-instruct
+PARAMETER num_ctx 16384
+'@ | Set-Content Modelfile-qwen -Encoding ascii
+ollama create qwen2.5-7b-ctx16k -f Modelfile-qwen
+python -m prevtransicao.executar --split teste --bracos R1,T1 --config config_qwen_local.toml --limite 2   # medir o tempo
+python -m prevtransicao.executar --split teste --bracos R1,T1 --config config_qwen_local.toml --amostra 60   # retomável
+python -m prevtransicao.executar --split teste --bracos P0,P1 --config config_qwen_local.toml --amostra 60
+python -m prevtransicao.avaliacao --split teste --modelo qwen2.5-7b-ctx16k           # só a amostra
+python -m prevtransicao.avaliacao --split teste --modelo qwen2.5-7b-ctx16k --todos   # tudo o que já rodou
+```
+
+`--amostra 60` sorteia (semente fixa) 60 casos com a mesma proporção de cada grupo do teste, aproveitando os já executados, e grava a lista em `resultados/<modelo>/teste_amostra.json`; a avaliação passa a usar só esses casos. Sem `--amostra`, roda os 150 (cerca de 13 min por caso para R1 + T1 em CPU). R1 e T1 usam o mesmo cache de recuperação do DeepSeek, de modo que os dois modelos recebem os mesmos trechos. Em CPU, cada caso leva minutos; a execução pode ser interrompida (Ctrl+C) e retomada.
 
 ## Dados e limites
 

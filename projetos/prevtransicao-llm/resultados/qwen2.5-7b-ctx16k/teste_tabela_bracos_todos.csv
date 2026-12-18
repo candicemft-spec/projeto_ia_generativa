@@ -1,0 +1,3 @@
+braco,n_decidiveis,em,erro_calculo,extracao_ok,tci,encaminhamento_correto,json_invalido,citacao_ok,recall5,tokens_entrada_medio,latencia_p50
+R1,11,0.0,1.0,1.0,,,0.0,1.0,0.8,4590.909090909091,276.188
+T1,10,0.0,0.4,1.0,,,0.0,1.0,0.8,11295.2,532.689
